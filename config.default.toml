@@ -1,0 +1,57 @@
+# Default configuration for Joystick2Mouse.
+# Designed for the Xbox Adaptive Joystick (1 stick + X1-X6 buttons).
+# Copy to %APPDATA%\joystick2mouse\config.toml to customize.
+
+[cursor]
+base_speed = 10.0           # Max pixels per tick at full stick deflection
+exponent = 2.0              # Acceleration curve (1.0 = linear, 2.0 = quadratic)
+deadzone = 0.15             # Stick deadzone fraction (0.0–1.0)
+poll_interval_ms = 4        # Polling interval in ms (~250 Hz)
+slow_modifier = 0.3         # Speed multiplier when SlowMode is held
+fast_modifier = 2.5         # Speed multiplier when FastMode is held
+acceleration_rate = 2.0     # Time-based acceleration: multiplier increase per second
+max_acceleration = 3.0      # Cap on time-based acceleration multiplier
+
+[scroll]
+speed = 3.0                 # Scroll speed when using joystick modifier
+deadzone = 0.20             # Scroll deadzone
+
+# Maps physical buttons to XInput button names.
+[controller_mapping]
+X1 = "A"
+X2 = "B"
+X3 = "X"
+X4 = "Y"
+X5 = "LB"
+X6 = "RB"
+StickPress = "LeftThumb"
+
+# Button actions. Use "Assign" in Settings GUI to capture input, or edit manually.
+# Format: mouse:left, mouse:right, mouse:middle, mouse:x1, mouse:x2
+#         wheel:up, wheel:down, wheel:left, wheel:right
+#         key:<vk_code>  (e.g., key:65 for 'A')
+#         toggle_drag, slow_mode, fast_mode, toggle_enabled, open_settings
+#         none
+[buttons]
+X1 = "mouse:left"
+X2 = "mouse:right"
+X3 = "mouse:middle"
+X4 = "toggle_drag"
+X5 = "slow_mode"
+X6 = "none"
+StickPress = "mouse:left"
+
+# Button press mode: "hold" (down while pressed) or "click" (one-shot down+up).
+[button_modes]
+X1 = "hold"
+X2 = "click"
+X3 = "click"
+X4 = "click"
+X5 = "hold"
+X6 = "hold"
+StickPress = "click"
+
+# Hold button + move joystick = different function.
+# Available modes: "Scroll" (joystick controls scrolling)
+[modifiers]
+X6 = "Scroll"
